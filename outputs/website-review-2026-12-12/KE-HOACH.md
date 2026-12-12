@@ -133,3 +133,14 @@ Người dùng yêu cầu bỏ thông tin các ứng dụng và chỉ giữ land
 - Giữ nguyên app-ads.txt và chính sách riêng tư được liên kết.
 
 Quyết: giữ nội dung giới thiệu chung về thiết kế và trải nghiệm số — vì người dùng yêu cầu landing page không có thông tin từng app — nếu sai tốn sửa nội dung hero.
+
+## 10. Phong cách studio thiết kế — 13/12/2026
+
+Người dùng yêu cầu website trông giống web design hơn. Giữ phạm vi landing page, không đưa lại thông tin ứng dụng.
+
+- Dùng nền kem, chữ đen và điểm nhấn xanh cobalt; kết hợp sans-serif với serif nghiêng bằng font hệ thống.
+- Hero hai cột gồm lời giới thiệu và khối typography “Design notes”, kèm mục ngắn về cách tiếp cận thiết kế. Không thêm portfolio, khách hàng, chứng nhận hay số liệu mẫu.
+- Giữ liên hệ thật, tên pháp nhân và Privacy Policy. Nút mũi tên trong Design notes dẫn tới mục cách tiếp cận, không là điều khiển giả.
+- Bố cục mobile xếp một cột; kiểm tra reflow, liên kết, focus, vùng bấm và lỗi tải bằng bộ kiểm tra hiện có. Các phần tử điều hướng được ẩn theo breakpoint không bị tính nhầm là vùng bấm nhỏ.
+
+Quyết: dùng hướng typography studio thiết kế — vì đây là thay đổi phong cách trên landing page hiện có và không cần nội dung sản phẩm — nếu sai tốn sửa CSS và nội dung hero.

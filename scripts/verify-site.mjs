@@ -86,8 +86,8 @@ try {
       scrollWidth: document.documentElement.scrollWidth,
       imagesLoaded: [...document.images].every(i => i.complete && i.naturalWidth > 0),
       missingAnchors: [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.hash.slice(1))).length,
-      outside: [...document.querySelectorAll('h1,.navigation,.button,.contact-email,.footer-links')].filter(el => { const r=el.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); }).map(el => el.className || el.tagName),
-      smallTargets: [...document.querySelectorAll('.button,.navigation a,.privacy-link,.footer-links a')].filter(el => el.getBoundingClientRect().height < 44).length,
+      outside: [...document.querySelectorAll('h1,h2,h3,.navigation,.button,.contact-email,.footer-links,.design-note,.approach')].filter(el => { const r=el.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); }).map(el => el.className || el.tagName),
+      smallTargets: [...document.querySelectorAll('.button,.navigation a,.privacy-link,.footer-links a,.note-arrow')].filter(el => { const r=el.getBoundingClientRect(); return r.width > 0 && r.height < 44; }).length,
     })`);
     assert.equal(state.width, width);
     assert.ok(state.scrollWidth <= width, `Horizontal overflow at ${width}`);

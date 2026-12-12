@@ -1,6 +1,6 @@
 # DP Construction Design — Landing Page
 
-Minimal static landing page for DAI PHONG CONSTRUCTION DESIGN COMPANY LIMITED.
+Design studio style landing page for DAI PHONG CONSTRUCTION DESIGN COMPANY LIMITED, using editorial typography, a cobalt accent and a short design philosophy section. No individual apps or store links are shown.
 
 - Website: https://dpconstructiondesign.click/
 - Privacy Policy: https://sites.google.com/view/dp-construction-ltd
@@ -8,7 +8,7 @@ Minimal static landing page for DAI PHONG CONSTRUCTION DESIGN COMPANY LIMITED.
 
 ## Structure
 
-- `index.html`: company introduction, contact and privacy links.
+- `index.html`: company introduction, design philosophy, contact and privacy links.
 - `public/styles.css`: responsive styles, keyboard focus and reduced-motion support.
 - `public/assets/favicon.svg`: DP lettermark favicon.
 - `app-ads.txt`: advertising authorization records; keep its existing URL and contents when changing the site.
