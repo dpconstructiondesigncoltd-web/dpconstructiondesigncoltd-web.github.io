@@ -97,4 +97,27 @@ Lịch đề xuất, chưa cam kết: bắt đầu **14/12/2026**, hoàn thành 
 2. Danh sách ứng dụng thực sự đưa lên website, đặc biệt ứng dụng thiết kế được nhắc tới, cùng link store chính xác.
 3. Logo thương hiệu mong muốn và quyền dùng icon/screenshot sản phẩm.
 
-Mã nguồn website không thay đổi trong lượt lập kế hoạch này. Thay đổi Privacy Policy từ lượt trước vẫn ở bản cục bộ, chưa phát hành.
+Trạng thái ở thời điểm lập kế hoạch: mã nguồn chưa đổi giao diện, link Privacy Policy còn ở bản cục bộ. Các cập nhật tiếp theo được ghi dưới đây để giữ nguyên bối cảnh kiểm tra ban đầu.
+
+## 8. Cập nhật thực hiện ngày 12/12/2026
+
+Sau khi người dùng yêu cầu thực hiện, đã triển khai hướng giao diện nền sáng và thay nội dung xây dựng bằng giới thiệu ứng dụng. Link Privacy Policy đã được phát hành riêng ở commit cab5e02 trước lượt đổi giao diện này.
+
+- Hoàn thành header, hero với hình quảng bá chính thức, hai mục sản phẩm, About, Support/FAQ và footer.
+- Hai sản phẩm được xác minh trên Google Play: Fidget Trade: Dumpling Fun và Game Emulator - Classic Play. Không coi đây là danh sách đầy đủ mọi ứng dụng của công ty; chưa thêm ứng dụng thiết kế hoặc bản iOS chưa có link xác nhận.
+- Tải icon/hình quảng bá từ các URL chính thức được ghi trong scripts/fetch-store-assets.py; lưu ảnh WebP cục bộ. Các hình này là ảnh quảng bá trên store, không tuyên bố là ảnh QA gameplay độc lập.
+- Bổ sung stylesheet riêng, favicon DP dạng chữ, canonical, Open Graph, robots.txt và sitemap.xml.
+- Giữ HTML/CSS tĩnh và danh tính công ty; không thêm biểu mẫu gửi dữ liệu, analytics hoặc thư viện phía khách.
+- Giữ nguyên app-ads.txt; SHA-256 đối chiếu với bản trước thay đổi không đổi.
+- Đã kiểm tra trình duyệt tại 320, 375, 720, 768 và 1440px: không tràn ngang, ảnh tải được, đích neo hợp lệ, các nút chính và mục FAQ đạt vùng bấm cao tối thiểu 44px.
+- Đã kiểm tra mở FAQ, điều hướng danh mục, đích Google Play, email, Privacy Policy, skip link và Tab. Không ghi nhận lỗi mạng/JavaScript trong lần kiểm tra tự động.
+- Chụp và xem được ảnh toàn trang desktop/mobile bằng phiên Chrome headless riêng. Ảnh và JSON kết quả được giữ cục bộ; scripts/verify-site.mjs tái tạo được kết quả.
+- Giới hạn: 720px là kiểm tra reflow tương đương độ rộng CSS khi desktop 1440px zoom 200%, không thay cho kiểm tra zoom trực tiếp, thiết bị thật hoặc trình đọc màn hình. Nội dung policy và Data safety của ứng dụng không được sửa trong lượt này.
+
+### Quyết định đã tự chốt
+
+1. Quyết: triển khai hướng nền sáng trong kế hoạch hiện có — vì người dùng đã yêu cầu thực hiện và chưa cung cấp mẫu thiết kế khác — nếu sai tốn chỉnh lại CSS/bố cục.
+2. Quyết: giới thiệu hai sản phẩm Android có store và artwork đã xác minh — vì chưa có link ứng dụng thiết kế hoặc App Store cụ thể — nếu sai tốn thay danh mục, nội dung và ảnh sản phẩm.
+3. Quyết: giữ thương hiệu DP, tên công ty và HTML/CSS tĩnh — vì nhận diện và hệ thống xuất bản hiện tại vẫn dùng được — nếu sai tốn đổi nhận diện hoặc bổ sung kiến trúc khi phạm vi mở rộng.
+
+Phát hành giao diện mới sẽ được xác nhận sau khi commit, push bằng tài khoản nnquyen999 và kiểm tra bản công khai.

@@ -1,0 +1,4 @@
+# Generated local browser-check evidence; retain the written project plan.
+outputs/website-review-2026-12-12/*.png
+outputs/website-review-2026-12-12/verification.json
+__pycache__/
