@@ -68,10 +68,12 @@ try {
   const target = process.argv[2] || `http://127.0.0.1:${server.address().port}/`;
   await send('Page.navigate', { url: target });
   for (let attempt = 0; attempt < 100; attempt++) {
-    if (await evaluate(`document.readyState === 'complete' && !!document.querySelector('.app-grid')`)) break;
+    if (await evaluate(`document.readyState === 'complete' && !!document.querySelector('.hero')`)) break;
     await pause(100);
   }
-  assert.equal(await evaluate(`!!document.querySelector('.app-grid')`), true, 'New app collection did not load');
+  assert.equal(await evaluate(`!!document.querySelector('.hero')`), true, 'Landing page did not load');
+  assert.equal(await evaluate(`/fidget|emulator|google play|play\\.google\\.com/i.test(document.documentElement.outerHTML)`), false, 'Landing page must not include product information or store links');
+  assert.equal(await evaluate(`document.images.length`), 0, 'Landing page must not include product artwork');
   await evaluate(`(async () => { for (const img of document.images) img.loading = 'eager'; await document.fonts.ready; await Promise.all([...document.images].map(img => img.decode())); })()`);
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   const checks = [];
@@ -84,8 +86,8 @@ try {
       scrollWidth: document.documentElement.scrollWidth,
       imagesLoaded: [...document.images].every(i => i.complete && i.naturalWidth > 0),
       missingAnchors: [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.hash.slice(1))).length,
-      outside: [...document.querySelectorAll('h1,h2,h3,.navigation,.button,.store-link,.app,.support-email')].filter(el => { const r=el.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); }).map(el => el.className || el.tagName),
-      smallTargets: [...document.querySelectorAll('.button,.navigation a,.store-link,summary')].filter(el => el.getBoundingClientRect().height < 44).length,
+      outside: [...document.querySelectorAll('h1,.navigation,.button,.contact-email,.footer-links')].filter(el => { const r=el.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); }).map(el => el.className || el.tagName),
+      smallTargets: [...document.querySelectorAll('.button,.navigation a,.privacy-link,.footer-links a')].filter(el => el.getBoundingClientRect().height < 44).length,
     })`);
     assert.equal(state.width, width);
     assert.ok(state.scrollWidth <= width, `Horizontal overflow at ${width}`);
@@ -104,22 +106,16 @@ try {
     }
   }
   const interactions = await evaluate(`(() => {
-    const link = document.querySelector('.actions .button'); link.click();
-    const appNavigation = location.hash === '#apps';
-    const summary = document.querySelector('summary'); summary.click();
-    const faq = summary.parentElement.open;
-    const privacy = [...document.querySelectorAll('a')].filter(a=>a.textContent.trim()==='Privacy Policy').every(a=>a.href==='https://sites.google.com/view/dp-construction-ltd');
-    const stores = [...document.querySelectorAll('.store-link')].map(a=>a.href);
-    const mail = document.querySelector('.support .button').href.startsWith('mailto:dpconstructiondesign.co.ltd@gmail.com');
+    const skip = document.querySelector('.skip-link'); skip.click();
+    const skipNavigation = location.hash === '#main';
+    const policies = [...document.querySelectorAll('a')].filter(a=>a.textContent.trim()==='Privacy Policy');
+    const privacy = policies.length > 0 && policies.every(a=>a.href==='https://sites.google.com/view/dp-construction-ltd');
+    const mail = document.querySelector('.actions .button').href==='mailto:dpconstructiondesign.co.ltd@gmail.com';
     document.querySelector('.skip-link').focus();
     const skipLinkVisible = document.activeElement.className==='skip-link' && document.activeElement.getBoundingClientRect().top >= 0;
-    return {appNavigation, faq, privacy, stores, mail, skipLinkVisible};
+    return {skipNavigation, privacy, mail, skipLinkVisible};
   })()`);
-  for (const key of ['appNavigation','faq','privacy','mail','skipLinkVisible']) assert.equal(interactions[key], true, key);
-  assert.deepEqual(interactions.stores, [
-    'https://play.google.com/store/apps/details?id=com.fidgettrade.dumplingfun',
-    'https://play.google.com/store/apps/details?id=com.retro.gba.emulator.classic.gamuclassic.gbalite',
-  ]);
+  for (const key of ['skipNavigation','privacy','mail','skipLinkVisible']) assert.equal(interactions[key], true, key);
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   assert.equal(await evaluate(`document.activeElement.classList.contains('brand')`), true, 'Keyboard Tab must reach brand link');

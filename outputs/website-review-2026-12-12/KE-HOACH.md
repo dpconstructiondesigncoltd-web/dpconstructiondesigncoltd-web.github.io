@@ -121,3 +121,15 @@ Sau khi người dùng yêu cầu thực hiện, đã triển khai hướng giao
 3. Quyết: giữ thương hiệu DP, tên công ty và HTML/CSS tĩnh — vì nhận diện và hệ thống xuất bản hiện tại vẫn dùng được — nếu sai tốn đổi nhận diện hoặc bổ sung kiến trúc khi phạm vi mở rộng.
 
 Phát hành giao diện mới sẽ được xác nhận sau khi commit, push bằng tài khoản nnquyen999 và kiểm tra bản công khai.
+
+## 9. Điều chỉnh phạm vi: landing page tối giản
+
+Người dùng yêu cầu bỏ thông tin các ứng dụng và chỉ giữ landing page. Yêu cầu này thay thế phần danh mục sản phẩm trong kế hoạch ban đầu.
+
+- Bỏ tên, mô tả, ảnh, icon và link store của từng sản phẩm, gồm cả ảnh chia sẻ Open Graph.
+- Thu gọn thành header, lời giới thiệu chung, nút liên hệ, email và Privacy Policy; bỏ danh mục, About riêng và FAQ ứng dụng.
+- Giữ phong cách nền sáng, thương hiệu DP và tên pháp nhân.
+- Dọn CSS, artwork sản phẩm và script tải artwork không còn sử dụng; cập nhật hướng dẫn và kiểm tra trình duyệt theo phạm vi landing page.
+- Giữ nguyên app-ads.txt và chính sách riêng tư được liên kết.
+
+Quyết: giữ nội dung giới thiệu chung về thiết kế và trải nghiệm số — vì người dùng yêu cầu landing page không có thông tin từng app — nếu sai tốn sửa nội dung hero.
