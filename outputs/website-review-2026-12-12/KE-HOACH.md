@@ -1,0 +1,100 @@
+# Kiểm tra và kế hoạch cập nhật website DP
+
+Ngày kiểm tra: 12/12/2026, múi giờ Việt Nam.
+
+Website: https://dpconstructiondesign.click/
+
+## 1. Mục tiêu và phạm vi
+
+Chuyển website sang giới thiệu sản phẩm ứng dụng trên store, giúp người dùng hiểu sản phẩm, mở đúng trang tải, tìm hỗ trợ và đọc chính sách riêng tư.
+
+Đây là bản kiểm tra và kế hoạch, chưa triển khai thiết kế mới. Chưa có Figma/mẫu thiết kế đích hoặc danh sách ứng dụng thiết kế được chốt. Hướng giao diện dưới đây là đề xuất để duyệt, chưa phải kết quả đối chiếu với thiết kế đã có.
+
+## 2. Kết quả kiểm tra hiện tại
+
+| Bước | Phạm vi | Tình trạng và bằng chứng |
+| --- | --- | --- |
+| 1 | Trang chủ công khai, desktop | HTTP 200; ảnh nền tải được; DOM tại 1440px không tràn ngang. Nội dung vẫn là xây dựng, chỉ có link logo về trang chủ; người dùng chưa có đường tìm hoặc tải ứng dụng. |
+| 2 | Bố cục mobile | Đã đọc CSS: dưới 640px ẩn tên thương hiệu ở thanh đầu trang, vẫn còn tên trong phần nội dung. Công cụ chụp ảnh không hoàn tất; chưa xác nhận bằng ảnh giao diện mobile. |
+| 3 | Chính sách và hỗ trợ | Bản công khai chưa có link Privacy Policy. Bản index.html cục bộ đã có link từ lượt trước. Trang policy công khai trả HTTP 200. Chưa có email hỗ trợ trên trang chủ. |
+
+### Vấn đề ưu tiên
+
+- **P0 — Nội dung lệch sản phẩm:** “Design & Construction”, “Living spaces, thoughtfully made.”, “finished build” và ảnh biệt thự cùng gợi dịch vụ kiến trúc, xây dựng. Cần thay toàn bộ nhóm nội dung này, gồm cả meta description.
+- **P0 — Thiếu hành động chính:** không có danh sách ứng dụng hoặc nút mở store.
+- **P0 — Thiếu hỗ trợ và Privacy Policy trên bản công khai:** khách từ store chưa tìm được những liên kết này trên website.
+- **P1 — Chưa phân biệt thương hiệu và pháp nhân:** cần một lời giới thiệu ngắn về hoạt động ứng dụng và tên công ty đầy đủ ở phần giới thiệu/chân trang.
+- **P1 — Thiếu metadata chia sẻ:** HTML công khai chưa có canonical và Open Graph. Chưa thấy favicon, sitemap hoặc robots.txt trong các tệp được theo dõi của repository; cần bổ sung khi triển khai.
+- **P2 — Khả năng tiếp cận:** cần kiểm lại độ tương phản chữ trên ảnh, nhận diện thương hiệu ở mobile, tiêu điểm bàn phím và vùng bấm khi thiết kế mới hoàn thành. Chưa kết luận đạt chuẩn tiếp cận từ lần kiểm tra này.
+
+### Phần đang hoạt động
+
+- Trang chủ, ảnh nền và đường dẫn /app-ads.txt truy cập được.
+- Nguồn hiện tại là HTML/CSS tĩnh, phù hợp với website giới thiệu sản phẩm quy mô nhỏ; chưa cần đổi framework.
+- Policy công khai hiện có: https://sites.google.com/view/dp-construction-ltd
+
+Giới hạn: trình duyệt tích hợp không kết nối được; Chrome đọc được DOM trang chủ nhưng chụp ảnh bị lỗi quyền ghi và lần chụp tiếp theo không hoàn tất. Không có bộ ảnh được chấp nhận cho báo cáo. Nhận xét hiện tại dựa trên trang HTML công khai, DOM và mã nguồn; chưa phải đánh giá giao diện bằng ảnh đầy đủ. Chưa kiểm lại console, hiệu năng thực tế hoặc toàn bộ ứng dụng trên store trong lượt này.
+
+## 3. Hướng thiết kế đề xuất
+
+### Định vị và nội dung
+
+- Giữ tên pháp lý **DAI PHONG CONSTRUCTION DESIGN COMPANY LIMITED** ở phần giới thiệu/chân trang; chốt tên thương hiệu hiển thị trước khi thay logo.
+- Nếu danh mục gồm cả ứng dụng và game, dùng nhãn **Mobile Apps & Games**. Nếu chỉ giới thiệu công cụ thiết kế, đổi nhãn theo đúng danh sách sản phẩm đã xác nhận.
+- Câu mở đầu đề xuất cho danh mục chung: **Thoughtfully crafted apps & games.** Nội dung về tính năng và lợi ích từng sản phẩm lấy từ bản store đã đối chiếu.
+- Dùng tiếng Anh cho bản đầu để nhất quán với website và các trang store đã xem; chỉ thêm ngôn ngữ khác khi có nhu cầu cụ thể.
+- Không thêm số lượt tải, điểm đánh giá, giải thưởng hoặc tuyên bố về dữ liệu nếu chưa có nguồn xác nhận.
+
+### Bố cục và hình ảnh
+
+- Hướng giao diện sáng, gọn, tập trung vào sản phẩm: nền kem #f5f0e7, chữ đậm #191a15; màu vàng #e1bb7e dùng làm điểm nhấn, kiểm lại độ tương phản trước khi dùng cho chữ/nút.
+- Một phông sans-serif dễ đọc, phân cấp tiêu đề rõ; giảm chữ in hoa giãn rộng trong phần nội dung dài.
+- Hero desktop gồm hai cột: lời giới thiệu và nút hành động bên trái, ảnh giao diện ứng dụng thật bên phải. Mobile xếp một cột, lời giới thiệu và nút chính xuất hiện sớm.
+- Bỏ ảnh biệt thự khỏi nội dung giới thiệu ứng dụng. Ưu tiên icon, screenshot và hình quảng bá chính thức của từng app; chưa đủ asset thì chờ bổ sung, không dùng ảnh minh họa khiến khách hiểu sai tính năng.
+- Các thẻ ứng dụng dùng cùng bố cục nhưng giữ icon và màu sản phẩm để dễ nhận diện.
+
+## 4. Cấu trúc website đề xuất
+
+| Khu vực | Nội dung | Hành động |
+| --- | --- | --- |
+| Header | Thương hiệu; Apps, About, Support | Điều hướng tới đúng khu vực; giữ tên dễ nhận diện trên mobile. |
+| Hero | Giới thiệu hoạt động ứng dụng; ảnh sản phẩm nổi bật | Explore Our Apps → danh sách ứng dụng. |
+| Our Apps | Icon, tên chính xác, mô tả ngắn, screenshot, nền tảng của từng app | Nút Google Play/App Store chỉ xuất hiện khi có link thật. |
+| About | Giới thiệu ngắn và công ty vận hành | Giúp khách đối chiếu nhà phát triển trên store. |
+| Support | Email công khai dpconstructiondesign.co.ltd@gmail.com; hướng dẫn ghi tên app và phiên bản khi liên hệ | Email Support qua mailto; chưa cần biểu mẫu hoặc backend. |
+| Footer | Tên pháp nhân, Privacy Policy, Support | Mở policy công khai; không dùng URL /edit. |
+
+Bản đầu dùng một trang chính với các mục neo để phù hợp phạm vi hiện tại. Chỉ thêm trang chi tiết riêng khi đã có đủ nội dung hoặc cần đường dẫn riêng cho từng sản phẩm.
+
+## 5. Kế hoạch triển khai theo thứ tự
+
+| Giai đoạn | Công việc | Kết quả để kiểm tra |
+| --- | --- | --- |
+| 1. Chốt đầu vào | Chốt danh sách app, tên thương hiệu, store URL, icon/screenshot, mẫu Figma nếu có; đối chiếu email và policy. | Bảng sản phẩm và bộ nội dung đã xác nhận; ghi rõ các mục còn thiếu. |
+| 2. Chốt giao diện | Dựng hướng bố cục desktop/mobile, hệ chữ, màu và trạng thái nút; xác định vị trí nút tải và hỗ trợ. | Mockup hai kích thước để người dùng xem và chốt trước khi sửa giao diện toàn trang. |
+| 3. Triển khai | Sửa index.html theo bố cục đã chọn; thêm asset tối ưu; nối các nút; đưa link Privacy Policy cục bộ vào bản phát hành; bổ sung metadata. | Bản xem trước chạy được, các nút có hành vi đúng. |
+| 4. Kiểm tra và duyệt | Kiểm tra giao diện, liên kết, bàn phím, kích thước màn hình và phiên bản công khai/cục bộ; sửa lỗi trước bàn giao. | Bảng kiểm, ảnh desktop/mobile và bản sẵn sàng duyệt. |
+| 5. Phát hành | Sau khi được yêu cầu xuất bản, push/deploy theo cấu hình GitHub Pages hiện có; đọc lại bản công khai. | Trang live đúng nội dung, link Privacy/Support/store hoạt động, app-ads.txt nguyên vẹn. |
+
+Lịch đề xuất, chưa cam kết: bắt đầu **14/12/2026**, hoàn thành **16/12/2026** nếu đầu vào được chốt trước khi triển khai. Khoảng 25% tổng thời gian dành cho kiểm tra và người dùng review. Nếu thiếu asset hoặc mẫu thiết kế, điều chỉnh lịch cùng người dùng; không tự coi nội dung chưa xác nhận là đã duyệt.
+
+## 6. Điều kiện hoàn thành
+
+- Không còn ảnh biệt thự và câu chữ thi công trong phần giới thiệu ứng dụng hoặc metadata.
+- Mọi app hiển thị có tên, icon, mô tả và URL store được đối chiếu; không có nút tải giả hoặc link giữ chỗ.
+- Trong luồng chính, khách tìm thấy sản phẩm, tới store và tìm hỗ trợ/policy dễ dàng.
+- Privacy Policy mở bằng URL công khai, không yêu cầu quyền sửa hoặc đăng nhập.
+- Kiểm tra giao diện ít nhất tại 375, 768 và 1440px; kiểm thêm tràn ngang tại 320px và zoom 200%; không che nội dung hoặc nút chính.
+- Nút/link có trạng thái focus nhìn thấy được; vùng bấm chính tối thiểu 44px; ảnh có mô tả phù hợp hoặc được đánh dấu trang trí.
+- Không có lỗi tải asset/liên kết nội bộ hoặc lỗi JavaScript gây cản trở sử dụng; ảnh được nén và có kích thước xác định để hạn chế nhảy bố cục.
+- Title, description, canonical và ảnh chia sẻ phản ánh đúng nội dung mới; không chặn lập chỉ mục ngoài ý muốn.
+- /app-ads.txt giữ nguyên nội dung và vẫn trả HTTP 200. SHA-256 bản cục bộ lúc lập kế hoạch: 51189BFAA34A3EA7F789FC6E1E8E7B5EEB13158F08CC625CFBC330CEDCB86E84.
+- Tách biệt website giới thiệu với khai báo store: thêm link policy không tự xác nhận Data safety hay nội dung chính sách của từng ứng dụng đã đúng.
+
+## 7. Đầu vào còn cần
+
+1. Link mẫu thiết kế/Figma, nếu có; nếu chưa có thì xem và chốt hướng mockup ở giai đoạn 2.
+2. Danh sách ứng dụng thực sự đưa lên website, đặc biệt ứng dụng thiết kế được nhắc tới, cùng link store chính xác.
+3. Logo thương hiệu mong muốn và quyền dùng icon/screenshot sản phẩm.
+
+Mã nguồn website không thay đổi trong lượt lập kế hoạch này. Thay đổi Privacy Policy từ lượt trước vẫn ở bản cục bộ, chưa phát hành.

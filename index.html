@@ -134,9 +134,31 @@
       }
 
       .status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
         align-self: end;
         padding-bottom: 30px;
         color: rgb(245 240 231 / 68%);
+      }
+
+      .privacy-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+
+      .privacy-link:hover {
+        color: #f5f0e7;
+      }
+
+      .privacy-link:focus-visible {
+        outline: 2px solid #e1bb7e;
+        outline-offset: 4px;
       }
 
       @media (max-width: 640px) {
@@ -202,7 +224,13 @@
         </div>
       </section>
 
-      <p class="status shell">Official website</p>
+      <footer class="status shell">
+        <span>Official website</span>
+        <a
+          class="privacy-link"
+          href="https://sites.google.com/view/dp-construction-ltd"
+        >Privacy Policy</a>
+      </footer>
     </main>
   </body>
 </html>
