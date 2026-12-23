@@ -386,3 +386,14 @@ zmaticoo.com,5135063,RESELLER
 zmaticoo.com,5135224,RESELLER
 zmaticoo.com,5135302,RESELLER
 zoomd.com,88478941,RESELLER
+
+# Cool Icon - them ngay
+google.com, pub-3309473394379998, DIRECT, f08c47fec0942fa0
+pangleglobal.com, 5042544, DIRECT
+mintegral.com, 77590, DIRECT, 0aeed750c80d6423
+bidmachine.io, 2100, DIRECT
+
+# Doi chieu ID tren dashboard truoc, dung thi bo dau # o dau dong
+# applovin.com, 6736167e3aa8b540105628b7e1b89886, DIRECT
+# unity.com, 1535308, DIRECT, 96cabb5fbdde37a7
+# facebook.com, 1786682945276897, DIRECT, c3e20eee3f780d68
