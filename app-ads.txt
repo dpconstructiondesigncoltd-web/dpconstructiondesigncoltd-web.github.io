@@ -1,6 +1,7 @@
 google.com, pub-7329476783190854, DIRECT, f08c47fec0942fa0
 
 # Liftoff (Vungle)
+liftoff.ai, 6ae5ce79072353e2c43c496c, DIRECT, c107d686becd2d77
 vungle.com,6ae5ce79072353e2c43c496c,DIRECT,c107d686becd2d77
 33across.com,001Pg0000197KcKIAU,RESELLER,bbea06d9c4d2853c
 contextweb.com,562852,RESELLER,89ff185a4c4e857c
