@@ -1,5 +1,7 @@
 google.com, pub-7329476783190854, DIRECT, f08c47fec0942fa0
 
+inmobi.com, 4ef1bbff14194f4ca586e67d27987d7e, DIRECT, 83e75a7ae333ca9d
+
 # Liftoff (Vungle)
 liftoff.ai, 6ae5ce79072353e2c43c496c, DIRECT, c107d686becd2d77
 vungle.com,6ae5ce79072353e2c43c496c,DIRECT,c107d686becd2d77
