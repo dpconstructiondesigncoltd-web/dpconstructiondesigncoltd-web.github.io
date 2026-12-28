@@ -399,4 +399,4 @@ bidmachine.io, 2100, DIRECT
 # Doi chieu ID tren dashboard truoc, dung thi bo dau # o dau dong
 # applovin.com, 6736167e3aa8b540105628b7e1b89886, DIRECT
 # unity.com, 1535308, DIRECT, 96cabb5fbdde37a7
-# facebook.com, 1786682945276897, DIRECT, c3e20eee3f780d68
+facebook.com, 1786682945276897, DIRECT, c3e20eee3f780d68
